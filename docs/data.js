@@ -347,7 +347,7 @@ const lessons = {
         const DG = P.dijkstra('GB'), DT = P.dijkstra('GT'), V = v(), Dsel = gt() === 'GB' ? DG : DT, t = (g, a) => mnt((g === 'GB' ? DG : DT)[a], V);
         const col = m => m <= 15 ? '#2f7d4f' : m <= 30 ? '#f39a4a' : '#b23a2a';
         const s = P.svg(c.map); P.base(s, { zones: false }); P.symbol(s, P.byId[gt()], { r: 12 });
-        A().forEach(p => P.symbol(s, p, { fill: col(mnt(Dsel[p.id], V)), text: `${p.nama} ${mnt(Dsel[p.id], V)} mnt` })); P.frame(s);
+        A().forEach(p => P.symbol(s, p, { fill: col(mnt(Dsel[p.id], V)), text: `${p.nama} ${mnt(Dsel[p.id], V)} mnt`, pos: p.id === 'A5' ? 'bawah' : undefined })); P.frame(s);
         const ts = trips.map(([g, a]) => t(g, a)).sort((a, b) => a - b), med = (ts[4] + ts[5]) / 2, under = ts.filter(x => x < 30).length;
         let ok, why;
         if (kl() === 'k1') { const a = t('GB', 'A1'), b = t('GT', 'A1'); ok = a <= 30 && b <= 30; why = `Dari Gerbang Barat ${a} menit, dari Gerbang Timur ${b} menit.`; }
