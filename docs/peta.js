@@ -97,7 +97,7 @@ const P = (() => {
     else if (sh === 'triangle') n = el('polygon', { points: `${x},${y - r} ${x - r},${y + r * .8} ${x + r},${y + r * .8}`, fill }, s);
     else n = el('polygon', { points: `${x},${y - r} ${x + r},${y} ${x},${y + r} ${x - r},${y}`, fill }, s);
     n.setAttribute('stroke', o.stroke || '#fff'); n.setAttribute('stroke-width', o.sw || 2);
-    if (o.label !== false) txt(s, x + r + 3, y + 4, o.text || p.nama, { 'font-size': o.fs || 11, 'font-weight': 600, fill: o.gray ? '#333' : '#2b2420', 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 3 });
+    const kanan = x > W * U - 120; if (o.label !== false) txt(s, kanan ? x - r - 3 : x + r + 3, y + 4, o.text || p.nama, { 'text-anchor': kanan ? 'end' : 'start',  'font-size': o.fs || 11, 'font-weight': 600, fill: o.gray ? '#333' : '#2b2420', 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 3 });
     return n;
   }
   function base(s, o = {}) { if (o.zones !== false) zones(s); lake(s); roads(s, o.roads || {}); }

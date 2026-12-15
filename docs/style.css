@@ -48,3 +48,4 @@ footer{color:var(--mut);font-size:.8rem;padding:18px 24px 40px;border-top:1px so
 @media(max-width:880px){.hero,.cols{grid-template-columns:1fr}h1{font-size:1.8rem}}
 .layar header,.layar footer,.layar .case,.layar .lede,.layar .prompt{display:none}.layar main{padding-top:14px}.layar .cols{grid-template-columns:1.3fr .7fr}
 .t-info{background:#2f6f9f}
+main:focus{outline:none}

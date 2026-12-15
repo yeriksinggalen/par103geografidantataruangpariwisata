@@ -7,7 +7,7 @@ const tbl = (head, rows) => `<table><thead><tr>${head.map(h => `<th>${h}</th>`).
 const arah = (a, b) => { const g = (Math.atan2(a.y - b.y, b.x - a.x) * 180 / Math.PI + 360) % 360; return ['timur', 'timur laut', 'utara', 'barat laut', 'barat', 'barat daya', 'selatan', 'tenggara'][Math.round(g / 45) % 8]; };
 const opt = list => list.map(p => [p.id, p.nama]);
 const edgeSlope = (a, b) => { const A1 = P.byId[a], B1 = P.byId[b]; let mx = 0; for (let t = 0; t <= 1.0001; t += 0.1) mx = Math.max(mx, P.slope(A1.x + (B1.x - A1.x) * t, A1.y + (B1.y - A1.y) * t)); return mx; };
-const desaLayer = (s, sizeFn, fill) => P.desa.forEach(d => { const r = sizeFn ? sizeFn(d) : 10; P.el('circle', { cx: d.x * P.U, cy: d.y * P.U, r, fill: fill || '#d9b48f', stroke: '#a0461f', 'stroke-width': 1.5, opacity: .85 }, s); P.txt(s, d.x * P.U + r + 3, d.y * P.U + 4, d.nama, { 'font-weight': 600, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 3 }); });
+const desaLayer = (s, sizeFn, fill) => P.desa.forEach(d => { const r = sizeFn ? sizeFn(d) : 10; P.el('circle', { cx: d.x * P.U, cy: d.y * P.U, r, fill: fill || '#d9b48f', stroke: '#a0461f', 'stroke-width': 1.5, opacity: .85 }, s); const kn = d.x > P.W - 2.4; P.txt(s, d.x * P.U + (kn ? -r - 3 : r + 3), d.y * P.U + 4, d.nama, { 'text-anchor': kn ? 'end' : 'start',  'font-weight': 600, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 3 }); });
 
 const lessons = {
   1: {
@@ -23,7 +23,7 @@ const lessons = {
       return () => {
         const p = P.byId[t()], q = P.byId[r()], rt = P.route(q.id, p.id), s = P.svg(c.map);
         P.cellLayer(s, x => x.i === Math.floor(p.x) || x.j === Math.floor(p.y) ? '#fde3cc' : null, { op: .7 });
-        P.base(s, { roads: { highlight: rt.edges } }); P.poi.forEach(x => P.symbol(s, x, { label: x.id === p.id || x.id === q.id, r: x.id === p.id ? 12 : 8 })); P.frame(s);
+        P.base(s, { roads: { highlight: rt.edges } }); const on = x => x.id === p.id || x.id === q.id; [...P.poi.filter(x => !on(x)), ...P.poi.filter(on)].forEach(x => P.symbol(s, x, { label: on(x), r: x.id === p.id ? 12 : 8 })); P.frame(s);
         const lurus = P.dist(p, q) * P.M;
         c.out.innerHTML = tbl(['Aspek', 'Keterangan'], [
           ['Lokasi absolut', `Kolom ${String.fromCharCode(65 + Math.floor(p.x))}, baris ${Math.floor(p.y) + 1}; koordinat contoh (${num(p.x * P.M)} m, ${num(p.y * P.M)} m)`],
