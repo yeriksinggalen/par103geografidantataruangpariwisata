@@ -62,7 +62,7 @@ const P = (() => {
   function isLake(x, y) { return ((x - 6) / 1.05) ** 2 + ((y - 4.5) / 0.6) ** 2 < 1 && !(Math.abs(x - 6) < 0.05); }
   function cells() { const out = []; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) out.push({ i, j, x: i + 0.5, y: j + 0.5 }); return out; }
   function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
-  function txt(parent, x, y, s, attrs = {}) { const t = el('text', Object.assign({ x, y, 'font-size': 11, 'font-family': 'Poppins,Segoe UI,sans-serif', fill: '#2b2420' }, attrs), parent); t.textContent = s; return t; }
+  function txt(parent, x, y, s, attrs = {}) { const t = el('text', Object.assign({ x, y, 'font-size': 12, 'font-family': 'Poppins,Segoe UI,sans-serif', fill: '#2b2420' }, attrs), parent); t.textContent = s; return t; }
   function svg(target, opts = {}) {
     target.innerHTML = '';
     const s = el('svg', { viewBox: `0 0 ${W * U} ${H * U}`, role: 'img', 'aria-label': opts.label || 'Peta kawasan contoh Lembah Puspa' }, target);
@@ -97,7 +97,7 @@ const P = (() => {
     else if (sh === 'triangle') n = el('polygon', { points: `${x},${y - r} ${x - r},${y + r * .8} ${x + r},${y + r * .8}`, fill }, s);
     else n = el('polygon', { points: `${x},${y - r} ${x + r},${y} ${x},${y + r} ${x - r},${y}`, fill }, s);
     n.setAttribute('stroke', o.stroke || '#fff'); n.setAttribute('stroke-width', o.sw || 2);
-    const lw = String(o.text || p.nama).length * (o.fs || 11) * 0.6, kanan = x + r + 3 + lw > W * U - 4, atas = p.jenis === 'gerbang'; if (o.label !== false) txt(s, atas ? (kanan ? x + r : x - r) : kanan ? x - r - 3 : x + r + 3, atas ? y - r - 5 : y + 4, o.text || p.nama, { 'text-anchor': kanan ? 'end' : 'start',  'font-size': o.fs || 11, 'font-weight': 600, fill: o.gray ? '#333' : '#2b2420', 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 3 });
+    const lw = String(o.text || p.nama).length * (o.fs || 13) * 0.6, kanan = x + r + 3 + lw > W * U - 4, atas = p.jenis === 'gerbang', bawah = o.pos === 'bawah'; if (o.label !== false) txt(s, bawah ? x : atas ? (kanan ? x + r : x - r) : kanan ? x - r - 3 : x + r + 3, bawah ? y + r + 15 : atas ? y - r - 5 : y + 4, o.text || p.nama, { 'text-anchor': bawah ? 'middle' : kanan ? 'end' : 'start',  'font-size': o.fs || 13, 'font-weight': 600, fill: o.gray ? '#333' : '#2b2420', 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 3 });
     return n;
   }
   function base(s, o = {}) { if (o.zones !== false) zones(s); lake(s); roads(s, o.roads || {}); }
