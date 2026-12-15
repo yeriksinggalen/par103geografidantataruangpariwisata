@@ -257,7 +257,7 @@ const lessons = {
     label: 'Peta tematik', title: 'Tujuan, audiens, variabel, dan klasifikasi',
     intro: 'Pilih audiens, variabel, dan metode klasifikasi. Simulasi menyusun kelas data, warna, dan label yang sesuai, serta memisahkan data kosong dari nilai nol.',
     mapTitle: 'Rancangan peta tematik',
-    ref: { source: 'Caudevilla Lambán dkk. (2023)', doi: '10.1080/17445647.2022.2141142', text: 'Rujukan tentang perancangan peta tematik untuk wisata. Nilai waktu dan pengunjung di sini adalah contoh.' },
+    ref: { source: 'Caudevilla Lambán dkk. (2022)', doi: '10.1080/17445647.2022.2141142', text: 'Rujukan tentang perancangan peta tematik untuk wisata. Nilai waktu dan pengunjung di sini adalah contoh.' },
     ask: 'Metode klasifikasi mana yang paling jujur untuk audiens yang Anda pilih, dan mengapa?',
     sim(c) {
       const au = UI.select(c.form, 'aud', 'Audiens', [['wisatawan', 'Wisatawan'], ['pengelola', 'Pengelola kawasan']], 'wisatawan');
