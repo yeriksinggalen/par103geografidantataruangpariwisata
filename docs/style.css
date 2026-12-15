@@ -50,3 +50,4 @@ footer{color:var(--mut);font-size:.8rem;padding:18px 24px 40px;border-top:1px so
 .t-info{background:#2f6f9f}
 main:focus{outline:none}
 .legend i{border:1px solid rgba(0,0,0,.18)}
+.controls>div{min-width:0}select{max-width:100%}.card{min-width:0}
