@@ -244,7 +244,7 @@ const lessons = {
       return () => {
         const on = op(), list = A().filter(p => on.includes(p.id)), sw = list.reduce((a, p) => a + p.rating ** 4, 0) || 1;
         const peak = Object.fromEntries(list.map(p => [p.id, tot() * pk() / 100 * p.rating ** 4 / sw]));
-        const q = p => { if (!on.includes(p.id)) return ['Ditutup', '#b8aca2', 'mut']; const hi = peak[p.id] / p.kap >= 1, rs = p.sens === 'tinggi'; return hi && rs ? ['Prioritas utama', '#b23a2a', 'bad'] : hi ? ['Atur arus', '#b7791f', 'warn'] : rs ? ['Pantau kepekaan', '#2f6f9f', 'mut'] : ['Aman', '#2f7d4f', 'ok']; };
+        const q = p => { if (!on.includes(p.id)) return ['Ditutup', '#b8aca2', 'mut']; const hi = peak[p.id] / p.kap >= 1, rs = p.sens === 'tinggi'; return hi && rs ? ['Prioritas utama', '#b23a2a', 'bad'] : hi ? ['Atur arus', '#b7791f', 'warn'] : rs ? ['Pantau kepekaan', '#2f6f9f', 'info'] : ['Aman', '#2f7d4f', 'ok']; };
         const s = P.svg(c.map); P.base(s);
         A().forEach(p => { const pr = on.includes(p.id) ? peak[p.id] / p.kap : 0; if (pr) P.el('circle', { cx: p.x * P.U, cy: p.y * P.U, r: 10 + 22 * Math.min(pr, 2), fill: q(p)[1], opacity: .22 }, s); P.symbol(s, p, { fill: q(p)[1], r: 10 }); });
         P.frame(s);
