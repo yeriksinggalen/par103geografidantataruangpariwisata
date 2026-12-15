@@ -21,7 +21,7 @@ h2{font-size:1.9rem;color:var(--br);margin:6px 0 6px}
 .lede{color:var(--mut);margin:0 0 16px}
 .case{background:#fff;border-left:5px solid var(--or);border-radius:12px;padding:12px 16px;margin:0 0 18px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
 .case p{margin:4px 0 0}.case a{color:var(--br);font-weight:600}
-.cols{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
 .card h3{margin:0 0 8px;color:var(--br);font-size:1.1rem}
 .map svg{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#f6efe6}
@@ -46,6 +46,7 @@ table{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:8px}th,td{
 .note{font-size:.78rem;color:var(--mut);margin-top:8px}
 footer{color:var(--mut);font-size:.8rem;padding:18px 24px 40px;border-top:1px solid var(--line)}
 @media(max-width:880px){.hero,.cols{grid-template-columns:1fr}h1{font-size:1.8rem}}
-.layar header,.layar footer,.layar .case,.layar .lede,.layar .prompt{display:none}.layar main{padding-top:14px}.layar .cols{grid-template-columns:1.3fr .7fr}
+.layar header,.layar footer,.layar .case,.layar .lede,.layar .prompt{display:none}.layar main{padding-top:14px}.layar .cols{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
 .t-info{background:#2f6f9f}
 main:focus{outline:none}
+.legend i{border:1px solid rgba(0,0,0,.18)}
