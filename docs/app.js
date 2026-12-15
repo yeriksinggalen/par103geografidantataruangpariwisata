@@ -1,0 +1,49 @@
+const UI = {
+  range(box, id, label, min, max, step, val, unit) {
+    const w = document.createElement('div');
+    w.innerHTML = `<label for="${id}">${label} <output id="${id}-o"></output></label><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${val}">`;
+    box.appendChild(w);
+    const inp = w.querySelector('input'), out = w.querySelector('output');
+    const sync = () => out.textContent = inp.value + (unit ? (unit === '%' ? '%' : ' ' + unit) : '');
+    inp.addEventListener('input', sync); sync();
+    return () => Number(inp.value);
+  },
+  select(box, id, label, opts, val) {
+    const w = document.createElement('div');
+    w.innerHTML = `<label for="${id}">${label}</label><select id="${id}">${opts.map(([v, t]) => `<option value="${v}" ${v === val ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
+    box.appendChild(w);
+    const s = w.querySelector('select'); return () => s.value;
+  },
+  checks(box, id, label, opts) {
+    const w = document.createElement('div');
+    w.innerHTML = `<label>${label}</label><div class="chk">${opts.map(([v, t, on], i) => `<label><input type="checkbox" id="${id}${i}" value="${v}" ${on ? 'checked' : ''}> ${t}</label>`).join('')}</div>`;
+    box.appendChild(w);
+    return () => [...w.querySelectorAll('input:checked')].map(x => x.value);
+  },
+  legend(box, items) { box.innerHTML = items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join(''); },
+  tag(t, k) { return `<span class="tag t-${k}">${t}</span>`; }
+};
+const main = document.querySelector('#main'), nav = document.querySelector('#navigation');
+const ordered = Object.keys(lessons).map(Number).sort((a, b) => a - b);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+function active() { const m = location.hash.match(/^#p(\d{2})$/); const n = m ? Number(m[1]) : ordered[0]; return ordered.includes(n) ? n : ordered[0]; }
+function render() {
+  const n = active(), d = lessons[n];
+  nav.innerHTML = ordered.map(k => `<a href="#p${pad(k)}" ${k === n ? 'aria-current="page"' : ''} aria-label="Pertemuan ${k}: ${esc(lessons[k].label)}"><span>P${pad(k)}</span><small>${esc(lessons[k].label)}</small></a>`).join('');
+  document.title = `P${pad(n)} · ${d.label} | PAR 103`;
+  main.innerHTML = `<div class="eyebrow">Pertemuan ${n} / ${esc(d.label)}</div><h2>${esc(d.title)}</h2><p class="lede">${esc(d.intro)}</p>
+  <section class="case" aria-label="Rujukan penelitian"><strong>Rujukan penelitian</strong><p>${esc(d.ref.text)} <a href="https://doi.org/${esc(d.ref.doi)}" target="_blank" rel="noopener">Lihat sumber: ${esc(d.ref.source)}</a></p></section>
+  <div class="cols"><section class="card"><h3>${esc(d.mapTitle)}</h3><div class="map" id="map"></div><div class="legend" id="legend"></div><p class="note">Lembah Puspa adalah kawasan contoh sintetis. Angka, batas dan ambang hanya bahan latihan, bukan data lokasi nyata.</p></section>
+  <section class="card"><h3>Atur simulasi</h3><form id="sim" class="controls"></form><div class="row" style="margin-top:12px"><button type="button" id="run">Perbarui peta</button><button type="button" class="secondary" id="reset">Reset</button></div>
+  <div class="result" aria-live="polite"><strong>Hasil</strong><div id="out"></div></div><div class="prompt"><strong>Pertanyaan diskusi</strong><p>${esc(d.ask)}</p></div></section></div>`;
+  const ctx = { map: document.querySelector('#map'), form: document.querySelector('#sim'), out: document.querySelector('#out'), legend: document.querySelector('#legend') };
+  const update = d.sim(ctx);
+  ctx.form.addEventListener('input', update); ctx.form.addEventListener('change', update);
+  document.querySelector('#run').addEventListener('click', update);
+  document.querySelector('#reset').addEventListener('click', render);
+  update();
+}
+window.addEventListener('hashchange', () => { if (/^#p\d{2}$/.test(location.hash)) { render(); main.focus({ preventScroll: true }); } });
+P.hero(document.querySelector('#hero-art'));
+render();
