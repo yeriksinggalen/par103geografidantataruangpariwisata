@@ -4,7 +4,7 @@ const UI = {
     w.innerHTML = `<label for="${id}">${label} <output id="${id}-o"></output></label><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${val}">`;
     box.appendChild(w);
     const inp = w.querySelector('input'), out = w.querySelector('output');
-    const sync = () => out.textContent = inp.value + (unit ? (unit === '%' ? '%' : ' ' + unit) : '');
+    const sync = () => out.textContent = inp.value.replace('.', ',') + (unit ? (unit === '%' ? '%' : ' ' + unit) : '');
     inp.addEventListener('input', sync); sync();
     return () => Number(inp.value);
   },
