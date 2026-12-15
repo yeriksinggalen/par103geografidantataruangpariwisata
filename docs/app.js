@@ -36,7 +36,7 @@ function render() {
   main.innerHTML = `<div class="eyebrow">Pertemuan ${n} / ${esc(d.label)}</div><h2>${esc(d.title)}</h2><p class="lede">${esc(d.intro)}</p>
   <section class="case" aria-label="Rujukan penelitian"><strong>Rujukan penelitian</strong><p>${esc(d.ref.text)} <a href="https://doi.org/${esc(d.ref.doi)}" target="_blank" rel="noopener">Lihat sumber: ${esc(d.ref.source)}</a></p></section>
   <div class="cols"><section class="card"><h3>${esc(d.mapTitle)}</h3><div class="map" id="map"></div><div class="legend" id="legend"></div><p class="note">Lembah Puspa adalah kawasan contoh sintetis. Angka, batas dan ambang hanya bahan latihan, bukan data lokasi nyata.</p></section>
-  <section class="card"><h3>Atur simulasi</h3><form id="sim" class="controls"></form><div class="row" style="margin-top:12px"><button type="button" id="run">Perbarui peta</button><button type="button" class="secondary" id="reset">Reset</button></div>
+  <section class="card"><h3>Atur simulasi</h3><form id="sim" class="controls"></form><div class="row actions"><button type="button" id="run">Perbarui peta</button><button type="button" class="secondary" id="reset">Reset</button></div>
   <div class="result" aria-live="polite"><strong>Hasil</strong><div id="out"></div></div><div class="prompt"><strong>Pertanyaan diskusi</strong><p>${esc(d.ask)}</p></div></section></div>`;
   const ctx = { map: document.querySelector('#map'), form: document.querySelector('#sim'), out: document.querySelector('#out'), legend: document.querySelector('#legend') };
   const update = d.sim(ctx);
