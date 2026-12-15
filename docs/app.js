@@ -23,6 +23,7 @@ const UI = {
   legend(box, items) { box.innerHTML = items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join(''); },
   tag(t, k) { return `<span class="tag t-${k}">${t}</span>`; }
 };
+if (new URLSearchParams(location.search).has('layar')) document.body.classList.add('layar');
 const main = document.querySelector('#main'), nav = document.querySelector('#navigation');
 const ordered = Object.keys(lessons).map(Number).sort((a, b) => a - b);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
