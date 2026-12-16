@@ -360,3 +360,70 @@ const lessons = {
     }
   }
 };
+
+// Simulasi 2: peta nyata (OpenStreetMap) untuk Jakarta dan Yogyakarta. Lihat nyata.js.
+const pilihKota = (c, isi) => {
+  const k = UI.select(c.form, 'kota', 'Kota', [['jakarta', 'Jakarta'], ['yogyakarta', 'Yogyakarta']], 'jakarta');
+  let last = null;
+  return () => { const kk = k(); if (kk !== last) { last = kk; isi(N.kota[kk]); } return kk; };
+};
+const isiSelect = (el, list, val) => { el.innerHTML = list.map(p => `<option value="${p.id}">${esc(p.nama)}</option>`).join(''); if (val) el.value = val; };
+const setRange = (id, v) => { const r = document.getElementById(id); r.value = v; r.dispatchEvent(new Event('input')); };
+const dms = (v, pos, neg) => { const a = Math.abs(v), d = Math.floor(a), m = Math.floor((a - d) * 60), s = (a - d - m / 60) * 3600; return `${d}° ${m}′ ${s.toFixed(1).replace('.', ',')}″ ${v < 0 ? neg : pos}`; };
+
+lessons[1].real = {
+  title: 'Lokasi pada peta nyata',
+  sim(c) {
+    const t = UI.select(c.form, 'tujuan', 'Daya tarik', [], ''), r = UI.select(c.form, 'acuan', 'Titik acuan', [], '');
+    const kota = pilihKota(c, K => { isiSelect(c.form.querySelector('#tujuan'), K.poi); isiSelect(c.form.querySelector('#acuan'), K.simpul); });
+    c.form.prepend(c.form.lastElementChild);
+    UI.legend(c.legend, [['#e8660d', 'Rute jalan'], ['#2b2420', 'Titik acuan'], ['#e8660d', 'Daya tarik terpilih'], ['#bfb3a8', 'Daya tarik lain']]);
+    let tok = 0;
+    return async () => {
+      const kk = kota(), K = N.kota[kk], p = N.byId(kk, t()), q = N.byId(kk, r()), my = ++tok;
+      const [{ L, map, lapis }, rt] = await Promise.all([N.peta(c.map, kk), N.rute(q, p)]);
+      if (my !== tok) return;
+      lapis.clearLayers();
+      const jalur = L.polyline(rt.garis, { color: '#e8660d', weight: 5, opacity: .9, dashArray: rt.nyata ? null : '8 6' }).addTo(lapis);
+      K.poi.filter(x => x.id !== p.id).forEach(x => N.titik(L, lapis, x, { fill: '#bfb3a8', r: 6 }));
+      N.titik(L, lapis, q, { fill: '#2b2420', r: 9, tebal: true, label: true, dir: 'left', offset: [-9, 0] });
+      N.titik(L, lapis, p, { fill: '#e8660d', r: 11, label: true });
+      map.fitBounds(jalur.getBounds().pad(0.25), { maxZoom: 16 });
+      const lurus = N.garis(q, p);
+      c.out.innerHTML = tbl(['Aspek', 'Keterangan'], [
+        ['Lokasi absolut', `${dms(p.lat, 'LU', 'LS')}, ${dms(p.lon, 'BT', 'BB')}<br><small>desimal ${p.lat.toFixed(4).replace('.', ',')}; ${p.lon.toFixed(4).replace('.', ',')}</small>`],
+        ['Lokasi relatif', `${km(lurus)} garis lurus ke arah ${N.arah(q, p)} dari ${esc(q.nama)}; ${km(rt.d)} lewat jalan${rt.t ? `, sekitar ${Math.round(rt.t / 60)} menit berkendara tanpa macet` : ''}`],
+        ['Tempat', `${esc(p.jenis)}: ${esc(p.ciri)}`]
+      ]) + `<p>Jarak tempuh ${(rt.d / lurus).toFixed(2).replace('.', ',')} kali jarak garis lurus.</p><p class="note">${N.sumber(rt.nyata)}</p>`;
+    };
+  }
+};
+
+lessons[2].real = {
+  title: 'Hierarki fungsi kawasan pada peta nyata',
+  sim(c) {
+    const h = UI.select(c.form, 'hub', 'Simpul pusat', [], '');
+    const a = UI.range(c.form, 'inti', 'Batas inti', 500, 30000, 100, 4000, 'm');
+    const b = UI.range(c.form, 'sek', 'Batas sekunder', 1000, 40000, 100, 10000, 'm');
+    UI.link('inti', 'sek');
+    const kota = pilihKota(c, K => { isiSelect(c.form.querySelector('#hub'), K.simpul); setRange('inti', K.inti); setRange('sek', K.sek); });
+    c.form.prepend(c.form.lastElementChild);
+    UI.legend(c.legend, [['#a0461f', 'Inti'], ['#f39a4a', 'Sekunder'], ['#e7d3bf', 'Pinggiran'], ['#2b2420', 'Simpul pusat']]);
+    let tok = 0, fokus = '';
+    return async () => {
+      const kk = kota(), K = N.kota[kk], H0 = N.byId(kk, h()), my = ++tok;
+      const lim1 = a(), lim2 = Math.max(b(), lim1);
+      const kel = d => d == null ? ['Tak terjangkau', '#ffffff', 'mut'] : d <= lim1 ? ['Inti', '#a0461f', 'ok'] : d <= lim2 ? ['Sekunder', '#f39a4a', 'warn'] : ['Pinggiran', '#e7d3bf', 'mut'];
+      const [{ L, map, lapis }, J] = await Promise.all([N.peta(c.map, kk), N.jarakJaringan(kk, H0, K.poi)]);
+      if (my !== tok) return;
+      lapis.clearLayers();
+      const [luar] = [[lim2, '#f39a4a'], [lim1, '#a0461f']].map(([l, col]) => L.circle([H0.lat, H0.lon], { radius: l, color: col, weight: 1.5, dashArray: '6 5', fill: false, interactive: false }).addTo(lapis));
+      if (fokus !== kk + H0.id) { fokus = kk + H0.id; map.fitBounds(luar.getBounds(), { padding: [10, 10] }); }
+      K.poi.forEach((p, i) => N.titik(L, lapis, p, { no: i + 1, fill: kel(J.d[p.id])[1], teks: kel(J.d[p.id])[0] === 'Inti' ? '#fff' : '#2b2420' }));
+      N.titik(L, lapis, H0, { fill: '#2b2420', r: 10, tebal: true, label: true, dir: 'left', offset: [-10, 0] });
+      const rows = K.poi.map((p, i) => [`${i + 1}. ${esc(p.nama)}`, km(N.garis(H0, p)), J.d[p.id] == null ? '-' : km(J.d[p.id]), UI.tag(...[kel(J.d[p.id])[0], kel(J.d[p.id])[2]])]);
+      const n = x => K.poi.filter(p => kel(J.d[p.id])[0] === x).length;
+      c.out.innerHTML = `<p>${esc(K.nama)}, simpul ${esc(H0.nama)}: ${n('Inti')} inti, ${n('Sekunder')} sekunder, ${n('Pinggiran')} pinggiran.</p>` + tbl(['Daya tarik', 'Garis lurus', 'Jarak jalan', 'Kelas'], rows) + `<p class="note">${N.sumber(J.nyata)} Nomor pada peta sama dengan nomor baris tabel. Lingkaran putus putus menunjukkan jarak garis lurus; kelas tetap dihitung dari jarak jalan.</p>`;
+    };
+  }
+};

@@ -34,17 +34,26 @@ const ordered = Object.keys(lessons).map(Number).sort((a, b) => a - b);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad = n => String(n).padStart(2, '0');
 function active() { const m = location.hash.match(/^#p(\d{2})$/); const n = m ? Number(m[1]) : ordered[0]; return ordered.includes(n) ? n : ordered[0]; }
+// ?peta=nyata membuka Simulasi 2 langsung, berguna untuk tautan yang dibagikan di kelas.
+let mode = (() => { const q = new URLSearchParams(location.search).get('peta'); if (q === 'nyata' || q === 'materi') return q; try { return sessionStorage.getItem('mode') || 'materi'; } catch (e) { return 'materi'; } })();
 function render() {
-  const n = active(), d = lessons[n];
+  const n = active(), d = lessons[n], nyata = mode === 'nyata' && !!d.real;
+  const tab = d.real ? `<div class="mode" role="group" aria-label="Pilih simulasi"><button type="button" data-mode="materi" aria-pressed="${!nyata}"><b>Simulasi 1</b> Sesuai materi (Lembah Puspa)</button><button type="button" data-mode="nyata" aria-pressed="${nyata}"><b>Simulasi 2</b> Peta nyata Jakarta / Yogyakarta</button></div>` : '';
   nav.innerHTML = ordered.map(k => `<a href="#p${pad(k)}" ${k === n ? 'aria-current="page"' : ''} aria-label="Pertemuan ${k}: ${esc(lessons[k].label)}"><span>P${pad(k)}</span><small>${esc(lessons[k].label)}</small></a>`).join('');
   document.title = `P${pad(n)} · ${d.label} | PAR 103`;
   main.innerHTML = `<div class="eyebrow">Pertemuan ${n} / ${esc(d.label)}</div><h2>${esc(d.title)}</h2><p class="lede">${esc(d.intro)}</p>
   <section class="case" aria-label="Rujukan penelitian"><strong>Rujukan penelitian</strong><p>${esc(d.ref.text)} <a href="https://doi.org/${esc(d.ref.doi)}" target="_blank" rel="noopener">Lihat sumber: ${esc(d.ref.source)}</a></p></section>
-  <div class="cols"><section class="card"><h3>${esc(d.mapTitle)}</h3><div class="map" id="map" data-title="${esc(d.mapTitle)}"></div><p class="map-hint">Geser peta ke samping untuk melihat seluruh kawasan.</p><div class="legend" id="legend"></div><p class="note">Lembah Puspa adalah kawasan contoh sintetis. Angka, batas dan ambang hanya bahan latihan, bukan data lokasi nyata.</p></section>
+  ${tab}<div class="cols"><section class="card"><h3>${esc(nyata ? d.real.title : d.mapTitle)}</h3><div class="map${nyata ? ' nyata' : ''}" id="map" data-title="${esc(d.mapTitle)}"></div>${nyata ? '' : '<p class="map-hint">Geser peta ke samping untuk melihat seluruh kawasan.</p>'}<div class="legend" id="legend"></div><p class="note">${nyata ? esc(N.catatan) : 'Lembah Puspa adalah kawasan contoh sintetis. Angka, batas dan ambang hanya bahan latihan, bukan data lokasi nyata.'}</p></section>
   <section class="card"><h3>Atur simulasi</h3><form id="sim" class="controls"></form><div class="row actions"><button type="button" id="run">Perbarui peta</button><button type="button" class="secondary" id="reset">Reset</button></div>
   <div class="result" aria-live="polite"><strong>Hasil</strong><div id="out"></div></div><div class="prompt"><strong>Pertanyaan diskusi</strong><p>${esc(d.ask)}</p></div></section></div>`;
   const ctx = { map: document.querySelector('#map'), form: document.querySelector('#sim'), out: document.querySelector('#out'), legend: document.querySelector('#legend') };
-  const update = d.sim(ctx);
+  const sim = nyata ? d.real.sim(ctx) : d.sim(ctx);
+  const update = () => { const r = sim(); if (r && r.catch) r.catch(() => { ctx.out.innerHTML = '<p>Peta nyata gagal dimuat. Periksa koneksi internet, atau pakai Simulasi 1.</p>'; }); };
+  main.querySelectorAll('.mode button').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.mode === mode) return;
+    mode = b.dataset.mode; try { sessionStorage.setItem('mode', mode); } catch (e) { /* mode tetap berlaku sampai halaman ditutup */ }
+    render(); main.querySelector(`.mode [data-mode="${mode}"]`).focus();
+  }));
   ctx.form.addEventListener('input', update);
   ctx.form.addEventListener('submit', e => e.preventDefault());
   document.querySelector('#run').addEventListener('click', update);

@@ -23,12 +23,21 @@ Situs: https://yeriksinggalen.github.io/par103geografidantataruangpariwisata/
 
 Pertemuan 8 adalah Ujian Tengah Semester sehingga tidak memiliki simulasi.
 
+## Dua mode simulasi
+
+Pertemuan 1 dan 2 punya dua pilihan di atas peta:
+
+- **Simulasi 1, sesuai materi**: kawasan contoh sintetis Lembah Puspa.
+- **Simulasi 2, peta nyata**: peta OpenStreetMap Jakarta atau Yogyakarta. Jarak jalan dihitung oleh layanan OSRM; bila layanan itu tidak terjangkau, jarak diperkirakan 1,3 × garis lurus dan halaman menyebutkannya.
+
+Tautan langsung ke Simulasi 2: tambahkan `?peta=nyata`, misalnya https://yeriksinggalen.github.io/par103geografidantataruangpariwisata/?peta=nyata#p02
+
 ## Batas penggunaan
 
 Semua simulasi memakai kawasan contoh sintetis bernama Lembah Puspa. Angka, batas zona, kapasitas, dan ambang hanya bahan latihan, bukan data lokasi nyata dan bukan hasil penelitian yang dirujuk. Rujukan penelitian pada tiap halaman menunjukkan topik bacaan pertemuan.
 
 ## Struktur
 
-Situs statis di folder `docs` dan diterbitkan melalui GitHub Pages. Tidak ada server, basis data, atau pengumpulan data pengguna.
+Situs statis di folder `docs` dan diterbitkan melalui GitHub Pages. Tidak ada server, basis data, atau pengumpulan data pengguna. Leaflet 1.9.4 disimpan di `docs/vendor/leaflet` dan hanya dimuat saat Simulasi 2 dibuka. Titik daya tarik kota ada di `docs/nyata.js`.
 
 Pengampu: Dr. Yerik Afrianto Singgalen, M.Si., M.Kom
