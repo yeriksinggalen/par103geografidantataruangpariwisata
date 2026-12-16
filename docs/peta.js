@@ -65,7 +65,7 @@ const P = (() => {
   function txt(parent, x, y, s, attrs = {}) { const t = el('text', Object.assign({ x, y, 'font-size': 12, 'font-family': 'Poppins,Segoe UI,sans-serif', fill: '#2b2420' }, attrs), parent); t.textContent = s; return t; }
   function svg(target, opts = {}) {
     target.innerHTML = '';
-    const s = el('svg', { viewBox: `0 0 ${W * U} ${H * U}`, role: 'img', 'aria-label': opts.label || 'Peta kawasan contoh Lembah Puspa' }, target);
+    const s = el('svg', { viewBox: `0 0 ${W * U} ${H * U}`, role: 'img', 'aria-label': opts.label || (target.dataset.title ? target.dataset.title + ', kawasan contoh Lembah Puspa' : 'Peta kawasan contoh Lembah Puspa') }, target);
     el('rect', { x: 0, y: 0, width: W * U, height: H * U, fill: '#f6efe6' }, s);
     return s;
   }

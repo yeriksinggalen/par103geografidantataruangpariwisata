@@ -16,12 +16,17 @@ const UI = {
   },
   checks(box, id, label, opts) {
     const w = document.createElement('div');
-    w.innerHTML = `<label>${label}</label><div class="chk">${opts.map(([v, t, on], i) => `<label><input type="checkbox" id="${id}${i}" value="${v}" ${on ? 'checked' : ''}> ${t}</label>`).join('')}</div>`;
+    w.innerHTML = `<fieldset class="grp"><legend>${label}</legend><div class="chk">${opts.map(([v, t, on], i) => `<label><input type="checkbox" id="${id}${i}" value="${v}" ${on ? 'checked' : ''}> ${t}</label>`).join('')}</div></fieldset>`;
     box.appendChild(w);
     return () => [...w.querySelectorAll('input:checked')].map(x => x.value);
   },
   legend(box, items) { box.innerHTML = items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join(''); },
-  tag(t, k) { return `<span class="tag t-${k}">${t}</span>`; }
+  tag(t, k) { return `<span class="tag t-${k}">${t}</span>`; },
+  link(lo, hi) { // jaga agar nilai slider hi tidak lebih kecil dari slider lo
+    const a = document.getElementById(lo), b = document.getElementById(hi);
+    const fix = () => { b.min = a.value; if (Number(b.value) < Number(a.value)) { b.value = a.value; b.dispatchEvent(new Event('input', { bubbles: true })); } };
+    a.addEventListener('input', fix); fix();
+  }
 };
 if (new URLSearchParams(location.search).has('layar')) document.body.classList.add('layar');
 const main = document.querySelector('#main'), nav = document.querySelector('#navigation');
@@ -35,15 +40,18 @@ function render() {
   document.title = `P${pad(n)} · ${d.label} | PAR 103`;
   main.innerHTML = `<div class="eyebrow">Pertemuan ${n} / ${esc(d.label)}</div><h2>${esc(d.title)}</h2><p class="lede">${esc(d.intro)}</p>
   <section class="case" aria-label="Rujukan penelitian"><strong>Rujukan penelitian</strong><p>${esc(d.ref.text)} <a href="https://doi.org/${esc(d.ref.doi)}" target="_blank" rel="noopener">Lihat sumber: ${esc(d.ref.source)}</a></p></section>
-  <div class="cols"><section class="card"><h3>${esc(d.mapTitle)}</h3><div class="map" id="map"></div><div class="legend" id="legend"></div><p class="note">Lembah Puspa adalah kawasan contoh sintetis. Angka, batas dan ambang hanya bahan latihan, bukan data lokasi nyata.</p></section>
+  <div class="cols"><section class="card"><h3>${esc(d.mapTitle)}</h3><div class="map" id="map" data-title="${esc(d.mapTitle)}"></div><p class="map-hint">Geser peta ke samping untuk melihat seluruh kawasan.</p><div class="legend" id="legend"></div><p class="note">Lembah Puspa adalah kawasan contoh sintetis. Angka, batas dan ambang hanya bahan latihan, bukan data lokasi nyata.</p></section>
   <section class="card"><h3>Atur simulasi</h3><form id="sim" class="controls"></form><div class="row actions"><button type="button" id="run">Perbarui peta</button><button type="button" class="secondary" id="reset">Reset</button></div>
   <div class="result" aria-live="polite"><strong>Hasil</strong><div id="out"></div></div><div class="prompt"><strong>Pertanyaan diskusi</strong><p>${esc(d.ask)}</p></div></section></div>`;
   const ctx = { map: document.querySelector('#map'), form: document.querySelector('#sim'), out: document.querySelector('#out'), legend: document.querySelector('#legend') };
   const update = d.sim(ctx);
-  ctx.form.addEventListener('input', update); ctx.form.addEventListener('change', update);
+  ctx.form.addEventListener('input', update);
+  ctx.form.addEventListener('submit', e => e.preventDefault());
   document.querySelector('#run').addEventListener('click', update);
   document.querySelector('#reset').addEventListener('click', render);
   update();
+  const cur = nav.querySelector('[aria-current]');
+  if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
 }
 window.addEventListener('hashchange', () => { if (/^#p\d{2}$/.test(location.hash)) { render(); main.focus({ preventScroll: true }); } });
 P.hero(document.querySelector('#hero-art'));

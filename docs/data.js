@@ -3,7 +3,7 @@ const km = m => m >= 1000 ? (m / 1000).toFixed(2).replace('.', ',') + ' km' : Ma
 const num = v => Math.round(v).toLocaleString('id-ID');
 const mnt = (m, v) => Math.round(m / (v * 1000 / 60));
 const nama = id => (P.byId[id].nama || { J1: 'Simpang Barat', J2: 'Simpang Tengah', J3: 'Simpang Utara', J4: 'Simpang Selatan', J5: 'Simpang Bukit' }[id]);
-const tbl = (head, rows) => `<table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const tbl = (head, rows) => `<div class="tbl"><table><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const arah = (a, b) => { const g = (Math.atan2(a.y - b.y, b.x - a.x) * 180 / Math.PI + 360) % 360; return ['timur', 'timur laut', 'utara', 'barat laut', 'barat', 'barat daya', 'selatan', 'tenggara'][Math.round(g / 45) % 8]; };
 const opt = list => list.map(p => [p.id, p.nama]);
 const edgeSlope = (a, b) => { const A1 = P.byId[a], B1 = P.byId[b]; let mx = 0; for (let t = 0; t <= 1.0001; t += 0.1) mx = Math.max(mx, P.slope(A1.x + (B1.x - A1.x) * t, A1.y + (B1.y - A1.y) * t)); return mx; };
@@ -43,14 +43,16 @@ const lessons = {
       const h = UI.select(c.form, 'hub', 'Simpul pusat', [['S1', 'Pusat Informasi'], ['J2', 'Simpang Tengah'], ['S3', 'Parkir Timur']], 'J2');
       const a = UI.range(c.form, 'inti', 'Batas inti', 500, 3000, 100, 1000, 'm');
       const b = UI.range(c.form, 'sek', 'Batas sekunder', 1000, 5000, 100, 2000, 'm');
+      UI.link('inti', 'sek');
       UI.legend(c.legend, [['#a0461f', 'Inti'], ['#f39a4a', 'Sekunder'], ['#e7d3bf', 'Pinggiran'], ['#2b2420', 'Simpul pusat']]);
       return () => {
         const D = P.dijkstra(h()), s = P.svg(c.map), lim1 = a(), lim2 = Math.max(b(), lim1);
         const kel = d => d <= lim1 ? ['Inti', '#a0461f', 'ok'] : d <= lim2 ? ['Sekunder', '#f39a4a', 'warn'] : ['Pinggiran', '#e7d3bf', 'mut'];
         P.base(s); const H0 = P.byId[h()];
-        [lim2, lim1].forEach((l, i) => P.el('circle', { cx: H0.x * P.U, cy: H0.y * P.U, r: l / P.M * P.U, fill: 'none', stroke: i ? '#a0461f' : '#f39a4a', 'stroke-dasharray': '4 4' }, s));
+        [lim2, lim1].forEach((l, i) => { const r = l / P.M * P.U; P.el('circle', { cx: H0.x * P.U, cy: H0.y * P.U, r, fill: 'none', stroke: i ? '#a0461f' : '#f39a4a', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, s); const cy = H0.y * P.U, ly = cy - r - 4 > 14 ? cy - r - 4 : cy + r + 14 < P.H * P.U - 30 ? cy + r + 14 : null; if (ly !== null && !(i === 0 && lim2 === lim1)) P.txt(s, H0.x * P.U, ly, km(l), { 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 600, fill: i ? '#a0461f' : '#93600f', 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 3 }); });
         A().forEach(p => P.symbol(s, p, { fill: kel(D[p.id])[1], r: 11 }));
-        P.el('circle', { cx: H0.x * P.U, cy: H0.y * P.U, r: 12, fill: '#2b2420', stroke: '#fff', 'stroke-width': 3 }, s); P.frame(s);
+        P.el('circle', { cx: H0.x * P.U, cy: H0.y * P.U, r: 12, fill: '#2b2420', stroke: '#fff', 'stroke-width': 3 }, s);
+        P.txt(s, H0.x * P.U, H0.y * P.U + 28, nama(h()), { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 3 }); P.frame(s);
         const rows = A().map(p => [p.nama, km(D[p.id]), UI.tag(kel(D[p.id])[0], kel(D[p.id])[2])]);
         const n = k => A().filter(p => kel(D[p.id])[0] === k).length;
         c.out.innerHTML = `<p>Simpul ${nama(h())}: ${n('Inti')} inti, ${n('Sekunder')} sekunder, ${n('Pinggiran')} pinggiran.</p>` + tbl(['Daya tarik', 'Jarak jaringan', 'Kelas'], rows) + '<p class="note">Lingkaran putus putus menunjukkan jarak garis lurus; kelas tetap dihitung dari jarak jalan.</p>';
