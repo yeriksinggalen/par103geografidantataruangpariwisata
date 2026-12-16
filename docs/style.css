@@ -97,11 +97,9 @@ noscript p{background:#fff3e0;border:1px solid var(--line);border-radius:12px;pa
 @media(max-width:560px){.map>svg{min-width:560px}.map-hint{display:block}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{header nav,.hero-art,.actions,.skip,.map-hint{display:none}.cols{grid-template-columns:1fr}.cols>.card:first-child{position:static}.card,.case{box-shadow:none;break-inside:avoid}body{background:#fff}}
-.mode{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 var(--gap)}
-.mode button{flex:1 1 260px;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:500;line-height:1.35}
-.mode button b{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ort)}
-.mode button[aria-pressed=true]{border-color:var(--ort);background:var(--soft);box-shadow:var(--sh)}
-.mode button:hover{filter:none;border-color:var(--or2)}
+.simblok+.simblok{margin-top:40px;padding-top:32px;border-top:2px dashed var(--line)}
+.simhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 16px;font-size:1.25rem;font-weight:700;color:var(--br);scroll-margin-top:12px}
+.simhead span{background:var(--ort);color:#fff;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 12px}
 .lmap{height:460px;border-radius:12px;border:1px solid var(--line);background:#f6efe6;z-index:0}
 .map.nyata{overflow:visible}
 .ltip{font:600 12px/1.2 "Poppins","Segoe UI",system-ui,sans-serif;color:var(--ink);background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:6px;padding:2px 6px;box-shadow:none}

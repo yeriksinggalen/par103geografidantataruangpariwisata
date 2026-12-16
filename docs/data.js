@@ -43,7 +43,7 @@ const lessons = {
       const h = UI.select(c.form, 'hub', 'Simpul pusat', [['S1', 'Pusat Informasi'], ['J2', 'Simpang Tengah'], ['S3', 'Parkir Timur']], 'J2');
       const a = UI.range(c.form, 'inti', 'Batas inti', 500, 3000, 100, 1000, 'm');
       const b = UI.range(c.form, 'sek', 'Batas sekunder', 1000, 5000, 100, 2000, 'm');
-      UI.link('inti', 'sek');
+      UI.link(c.form, 'inti', 'sek');
       UI.legend(c.legend, [['#a0461f', 'Inti'], ['#f39a4a', 'Sekunder'], ['#e7d3bf', 'Pinggiran'], ['#2b2420', 'Simpul pusat']]);
       return () => {
         const D = P.dijkstra(h()), s = P.svg(c.map), lim1 = a(), lim2 = Math.max(b(), lim1);
@@ -368,14 +368,14 @@ const pilihKota = (c, isi) => {
   return () => { const kk = k(); if (kk !== last) { last = kk; isi(N.kota[kk]); } return kk; };
 };
 const isiSelect = (el, list, val) => { el.innerHTML = list.map(p => `<option value="${p.id}">${esc(p.nama)}</option>`).join(''); if (val) el.value = val; };
-const setRange = (id, v) => { const r = document.getElementById(id); r.value = v; r.dispatchEvent(new Event('input')); };
+const setRange = (c, id, v) => { const r = UI.get(c.form, id); r.value = v; r.dispatchEvent(new Event('input')); };
 const dms = (v, pos, neg) => { const a = Math.abs(v), d = Math.floor(a), m = Math.floor((a - d) * 60), s = (a - d - m / 60) * 3600; return `${d}° ${m}′ ${s.toFixed(1).replace('.', ',')}″ ${v < 0 ? neg : pos}`; };
 
 lessons[1].real = {
   title: 'Lokasi pada peta nyata',
   sim(c) {
     const t = UI.select(c.form, 'tujuan', 'Daya tarik', [], ''), r = UI.select(c.form, 'acuan', 'Titik acuan', [], '');
-    const kota = pilihKota(c, K => { isiSelect(c.form.querySelector('#tujuan'), K.poi); isiSelect(c.form.querySelector('#acuan'), K.simpul); });
+    const kota = pilihKota(c, K => { isiSelect(UI.get(c.form, 'tujuan'), K.poi); isiSelect(UI.get(c.form, 'acuan'), K.simpul); });
     c.form.prepend(c.form.lastElementChild);
     UI.legend(c.legend, [['#e8660d', 'Rute jalan'], ['#2b2420', 'Titik acuan'], ['#e8660d', 'Daya tarik terpilih'], ['#bfb3a8', 'Daya tarik lain']]);
     let tok = 0;
@@ -405,8 +405,8 @@ lessons[2].real = {
     const h = UI.select(c.form, 'hub', 'Simpul pusat', [], '');
     const a = UI.range(c.form, 'inti', 'Batas inti', 500, 30000, 100, 4000, 'm');
     const b = UI.range(c.form, 'sek', 'Batas sekunder', 1000, 40000, 100, 10000, 'm');
-    UI.link('inti', 'sek');
-    const kota = pilihKota(c, K => { isiSelect(c.form.querySelector('#hub'), K.simpul); setRange('inti', K.inti); setRange('sek', K.sek); });
+    UI.link(c.form, 'inti', 'sek');
+    const kota = pilihKota(c, K => { isiSelect(UI.get(c.form, 'hub'), K.simpul); setRange(c, 'inti', K.inti); setRange(c, 'sek', K.sek); });
     c.form.prepend(c.form.lastElementChild);
     UI.legend(c.legend, [['#a0461f', 'Inti'], ['#f39a4a', 'Sekunder'], ['#e7d3bf', 'Pinggiran'], ['#2b2420', 'Simpul pusat']]);
     let tok = 0, fokus = '';
