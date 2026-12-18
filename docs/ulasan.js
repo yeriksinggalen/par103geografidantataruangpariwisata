@@ -2,6 +2,7 @@
 (()=>{
 'use strict';
 const course=document.currentScript.dataset.course;
+const reviewOnly=course==='PAR103';
 const topics={"1":"Lokasi absolut, lokasi relatif, dan tempat","2":"Simpul, jaringan, dan hierarki kawasan","3":"Ketinggian, kelerengan, dan kelayakan jalur","4":"Sebaran kunjungan dan manfaat antardesa","5":"Zonasi dan kesesuaian pemanfaatan ruang","6":"Skala peta dan pengukuran jarak","7":"Lapisan data dan kueri atribut dalam SIG","9":"Buffer jarak dan jangkauan jaringan","10":"Tumpang susun berbobot untuk lokasi homestay","11":"Tekanan kunjungan, kapasitas, dan risiko","12":"Tujuan, audiens, variabel, dan klasifikasi","13":"Simbol, warna, dan keterbacaan","14":"Kelengkapan elemen peta tematik","15":"Dari peta ke bukti dan rekomendasi"};
 const question="Apa pola keruangan yang Anda temukan pada peta? Jelaskan pengaruhnya pada keputusan pengelolaan destinasi.";
 const host=document.createElement('div');
@@ -11,7 +12,7 @@ shadow.innerHTML="<style>\n:host{--ink:#18253c;--muted:#4c5970;--orange:#ac3d16;
 const shortcut=document.createElement('div');
 shortcut.style.cssText='grid-column:1/-1;margin:8px 0 12px';
 const jump=document.createElement('button');
-jump.textContent='↓ Kesimpulan dan komentar';
+jump.textContent=reviewOnly?'↓ Ulasan':'↓ Kesimpulan dan komentar';
 jump.type='button';
 jump.style.cssText='display:inline-block;cursor:pointer;border:1px solid #d9ae90;background:#fff6ee;color:#913313;padding:9px 14px;font:650 14px/1.45 system-ui,sans-serif;border-radius:8px;width:auto;height:auto';
 shortcut.attachShadow({mode:'open'}).append(jump);
@@ -20,26 +21,33 @@ const make=(tag,str)=>{const n=document.createElement(tag);if(str!==undefined)n.
 const sessions={},session=()=>sessions[active.id];
 let active;
 const lessonCode=id=>'P'+String(id).padStart(2,'0');
-const noteInput=el('note');
+const noteInput=el('note'),switchDraft=el('switchDraft');
+if(reviewOnly){
+  el('myNote').remove();
+  switchDraft.remove();
+  el('forumTitle').textContent='Ulasan simulasi';
+}
 function previewPost(){
   const f=session().forum;
-  const useNote=!!session().note.trim()&&!f.separate&&session().note.trim()!==f.shared;
+  const useNote=!reviewOnly&&!!session().note.trim()&&!f.separate&&session().note.trim()!==f.shared;
   const text=(useNote?session().note:f.draft).trim();
   el('review').hidden=useNote;
   if(el('review').value!==f.draft)el('review').value=f.draft;
   el('writeLabel').hidden=useNote;
-  el('switchDraft').hidden=!session().note.trim()||session().note.trim()===f.shared||!!f.reply;
-  el('switchDraft').textContent=useNote?'Tulis ulasan lain':'Gunakan kesimpulan saya';
+  if(!reviewOnly){
+    switchDraft.hidden=!session().note.trim()||session().note.trim()===f.shared||!!f.reply;
+    switchDraft.textContent=useNote?'Tulis ulasan lain':'Gunakan kesimpulan saya';
+  }
   el('draftText').textContent=text;
   el('draftName').textContent=f.name.trim()||'Anonim';
   el('draftCard').querySelector('.initial').textContent=Array.from(el('draftName').textContent)[0].toUpperCase();
-  el('draftCard').hidden=!useNote;
+  el('draftCard').hidden=reviewOnly?!text:!useNote;
   el('replyBox').hidden=!f.reply;
   el('replyTarget').textContent=f.reply?'Membalas '+f.reply.name+' · '+f.reply.body.slice(0,90):'';
   el('charCount').textContent=text.length+' / 800'+(text.length>800?' · Persingkat sebelum mengirim.':'');
-  el('sendPost').textContent=f.sending?'Mengirim…':f.reply?'Kirim balasan':useNote?'Kirim kesimpulan sebagai komentar':'Kirim komentar';
+  el('sendPost').textContent=f.sending?'Mengirim…':f.reply?'Kirim balasan':useNote?'Kirim kesimpulan sebagai komentar':reviewOnly?'Kirim ulasan':'Kirim komentar';
   el('sendPost').disabled=!!(f.sending||f.loading||!text||text.length>800||!f.challenge||!el('sumInput').value.trim());
-  el('review').disabled=el('nickname').disabled=el('switchDraft').disabled=el('cancelReply').disabled=f.sending;
+  el('review').disabled=el('nickname').disabled=switchDraft.disabled=el('cancelReply').disabled=f.sending;
   el('sumInput').disabled=f.sending||!f.challenge;
   el('refreshPosts').disabled=el('morePosts').disabled=!!(f.loading||f.sending);
   el('sendStatus').textContent=f.status;
@@ -50,7 +58,7 @@ noteInput.oninput=()=>{const f=session().forum;session().note=noteInput.value;f.
 el('review').oninput=()=>{const f=session().forum;f.draft=el('review').value;f.status='';previewPost()};
 el('nickname').oninput=()=>{session().forum.name=el('nickname').value;previewPost()};
 el('sumInput').oninput=()=>previewPost();
-el('switchDraft').onclick=()=>{const f=session().forum;f.separate=!f.separate;f.status='';previewPost();if(f.separate)el('review').focus()};
+switchDraft.onclick=()=>{const f=session().forum;f.separate=!f.separate;f.status='';previewPost();if(f.separate)el('review').focus()};
 el('cancelReply').onclick=()=>{const f=session().forum;f.reply=null;f.status='';previewPost()};
 jump.onclick=()=>{
   el('forumTitle').focus({preventScroll:true});host.scrollIntoView({block:'start'});loadForum();
@@ -76,7 +84,7 @@ let observer;
 function showForum(){
   const id=active.id;
   el('forumLesson').textContent=course.replace(/(\d)/,' $1')+' · '+lessonCode(id)+' · '+topics[id];
-  el('promptPost').textContent=question;
+  el('promptPost').textContent=reviewOnly?'Bagikan pengalaman, masukan, atau pertanyaan tentang simulasi ini.':question;
   el('totalPosts').textContent='Diskusi peserta';
   el('posts').replaceChildren();el('morePosts').hidden=true;
   el('refreshPosts').disabled=false;
