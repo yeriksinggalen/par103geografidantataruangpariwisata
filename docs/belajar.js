@@ -170,7 +170,6 @@
     .hint{margin:6px 0 12px;color:#415b6b}
     .notes{display:grid;gap:10px;grid-template-columns:1fr 1fr}
     label{display:block;font-weight:630}
-    label:last-child{grid-column:1/-1}
     input,textarea{display:block;margin-top:5px;resize:vertical;font:400 16px/1.5 system-ui;color:#142f46;background:#fff;padding:9px 11px;border-radius:8px;border:1px solid #9eafbe;width:100%;min-width:0}
     .end{margin:10px 0 4px}.end span{flex:1 1 200px;font-size:13px;color:#4a606c}
     .save{background:#173747;color:white;padding:9px 14px}.save:disabled{opacity:.5;cursor:default}
@@ -587,7 +586,7 @@
     cancelPlay();
     active=id;
     const [key,title,one,two,three,question]=byID.get(id);
-    const values=notes.get(id)||['','',''];
+    const values=notes.get(id)||['',''];
     const url=moodle?'<a target="_blank" rel="noopener" href="https://elearning.atmajaya.ac.id/lms/course/section.php?id='+moodle[rows.findIndex(r=>r[0]===id)]+'">Moodle ↗</a>':'';
     view.innerHTML=`<style>${style}</style>
       <section class="panel" aria-label="Panduan belajar">
@@ -598,8 +597,8 @@
           <p class="q">${question}</p>
           ${casePanel(id,[one,two,three])}
           <details><summary>Bandingkan dua percobaan</summary>
-            <p class="hint">Catat kondisi awal dan hasilnya. Ubah satu pilihan di simulasi, lalu jelaskan perbedaan yang terlihat.</p>
-            <div class="notes">${['A · Kondisi awal dan hasil','B · Perubahan dan hasil','Kesimpulan berdasarkan bukti'].map((text,i)=>'<label>'+text+'<textarea autocomplete="off" rows="2" maxlength="3000" placeholder="'+['Apa yang Anda amati?','Apa yang berubah?','Bukti mana yang mendukung jawaban Anda?'][i]+'"></textarea></label>').join('')}</div>
+            <p class="hint">Catat kondisi awal dan hasilnya. Ubah satu pilihan di simulasi, lalu catat hasil kedua dengan ukuran yang sama.</p>
+            <div class="notes">${['A · Kondisi awal dan hasil','B · Perubahan dan hasil'].map((text,i)=>'<label>'+text+'<textarea autocomplete="off" rows="2" maxlength="3000" placeholder="'+['Apa yang Anda amati?','Apa yang berubah?'][i]+'"></textarea></label>').join('')}</div>
             <div class="end"><span>Catatan pribadi hanya ada di halaman ini. Unduh sebelum memuat ulang atau berpindah halaman.</span><button type="button" class="save">Unduh catatan .txt</button></div>
           </details>
         </div>
@@ -620,7 +619,7 @@
     update();
     save.onclick=()=>{
       const data=[code+' · P'+key+' · '+title,question,[one,two,three].join(' → '),
-        'A · Kondisi awal dan hasil',values[0],'B · Perubahan dan hasil',values[1],'Kesimpulan berdasarkan bukti',values[2]];
+        'A · Kondisi awal dan hasil',values[0],'B · Perubahan dan hasil',values[1]];
       const link=document.createElement('a');
       link.href=URL.createObjectURL(new Blob([data.join('\n\n')],{type:'text/plain;charset=utf-8'}));
       link.download=code.replace(' ','')+'-P'+key+'-catatan.txt';
