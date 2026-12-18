@@ -69,6 +69,7 @@ function render() {
   const bloks = main.querySelectorAll('.simblok');
   pasang(d, 'materi', bloks[0]);
   if (d.real) pasang(d, 'nyata', bloks[1]);
+  if (n === 1) KUIS_P01.mount(main);
   const cur = nav.querySelector('[aria-current]');
   if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
 }
@@ -77,3 +78,5 @@ P.hero(document.querySelector('#hero-art'));
 render();
 // ?peta=nyata langsung menggulir ke Simulasi 2 (untuk tautan yang dibagikan di kelas).
 if (new URLSearchParams(location.search).get('peta') === 'nyata') { const s2 = document.querySelector('#sim-nyata'); if (s2) s2.scrollIntoView(); }
+
+if (new URLSearchParams(location.search).get('kuis') === '1') { const kuis = document.querySelector('#kuis-p01'); if (kuis) kuis.scrollIntoView(); }

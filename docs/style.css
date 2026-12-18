@@ -107,3 +107,18 @@ noscript p{background:#fff3e0;border:1px solid var(--line);border-radius:12px;pa
 .ltip-b{background:var(--ink);color:#fff;border-color:var(--ink)}
 @media(max-width:560px){.lmap{height:380px}}
 .lno{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:2px solid #2b2420;font:700 12px/1 "Poppins","Segoe UI",system-ui,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+
+/* Evaluasi Buku Ajar, ditampilkan hanya pada Pertemuan 1. */
+.kuis-p01{margin-top:var(--gap);scroll-margin-top:16px}
+.kuis-p01>p{margin:0 0 20px;color:var(--mut)}
+.kuis-p01-soal{margin:0 0 20px;min-inline-size:0;padding:12px 14px 14px;border:1px solid var(--line);border-radius:12px}
+.kuis-p01-soal legend{padding:0 6px;font-weight:700;max-width:100%;overflow-wrap:anywhere}
+.kuis-p01-pilihan{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:9px 10px;border-radius:8px;cursor:pointer}
+.kuis-p01-pilihan:hover,.kuis-p01-pilihan:has(input:checked){background:var(--soft)}
+.kuis-p01-pilihan input{flex:0 0 auto;width:18px;height:18px;margin:4px 0 0;accent-color:var(--ort)}
+.kuis-p01-umpan-balik{margin:12px 0 0;padding:12px 14px;border-radius:8px;background:var(--soft);border-left:4px solid var(--warn)}
+.kuis-p01-umpan-balik[data-status=tepat]{background:#eef8f0;border-color:var(--ok)}
+.kuis-p01-ringkasan{margin:12px 0 0;font-weight:700;color:var(--br)}
+.kuis-p01-ringkasan:empty{margin:0}
+.kuis-p01 button:disabled{filter:none;opacity:.7;cursor:default}
+@media(max-width:560px){.kuis-p01-soal{padding:10px 8px}.kuis-p01-pilihan{padding-inline:6px}}
