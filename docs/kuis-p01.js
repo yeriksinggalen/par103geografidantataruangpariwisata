@@ -3,59 +3,59 @@
 const KUIS_P01 = (() => {
   const items = [
   {
-    "prompt": "Di Jatiluwih, seorang petani menjelaskan mengapa pematang tertentu penting baginya untuk mencapai sawah. Jika fokus kajian adalah makna jalur itu bagi petani, konsep apa yang paling tepat?",
+    "prompt": "Bagi petani Jatiluwih, pematang bermakna karena menjadi bagian dari pekerjaan sehari-hari. Apa sebutan untuk ruang yang punya makna bagi penggunanya?",
     "choices": [
-      "Ruang, karena pematang menghubungkan petak sawah.",
-      "Tempat, karena jalur itu bermakna bagi penggunanya.",
-      "Wilayah, karena beberapa petak memakai saluran air yang sama.",
-      "Koridor, karena jalur itu menghubungkan dua lokasi."
+      "Jalur.",
+      "Tempat.",
+      "Wilayah.",
+      "Skala."
     ],
     "answer": 1,
-    "reason": "Yang ditanyakan adalah makna jalur bagi petani. Hubungan antarlokasi menjelaskan ruang atau koridor, sedangkan cakupan saluran air menjelaskan wilayah."
+    "reason": "Tempat adalah ruang yang punya makna bagi orang yang menggunakannya."
   },
   {
-    "prompt": "Dalam simulasi Keraton Yogyakarta, titik awal diubah dari Stasiun Tugu ke Titik Nol Kilometer. Tujuan dan profil mobil tetap sama. Apa yang pasti tidak berubah?",
+    "prompt": "Titik awal perjalanan ke Keraton Yogyakarta berubah dari Stasiun Tugu ke Titik Nol Kilometer. Apa yang tetap sama?",
     "choices": [
-      "Koordinat Keraton sebagai titik tujuan.",
-      "Jarak lurus dari titik awal ke Keraton.",
-      "Jarak jalan yang dilalui kendaraan.",
-      "Perkiraan waktu menuju Keraton."
+      "Lokasi Keraton.",
+      "Jarak jalan.",
+      "Waktu berkendara.",
+      "Titik keberangkatan."
     ],
     "answer": 0,
-    "reason": "Koordinat menunjukkan lokasi absolut Keraton. Jarak dan waktu menggambarkan hubungan tujuan dengan titik awal, sehingga dapat berubah."
+    "reason": "Lokasi Keraton tetap. Titik awal yang berbeda dapat mengubah jarak dan waktu perjalanan."
   },
   {
-    "prompt": "Pada Gambar 1.1, jarak jalan rute Stasiun Tugu–Keraton adalah 4.680 m dan jarak lurusnya 1.800 m. Pada Gambar 1.2, jarak jalan rute Titik Nol–Keraton adalah 646 m dan jarak lurusnya 450 m. Berapa selisih jarak jalan dan jarak lurus untuk kedua rute, berturut-turut?",
+    "prompt": "Mengapa jarak jalan ke Keraton lebih panjang daripada jarak lurus?",
     "choices": [
-      "3.034 m dan 1.350 m.",
-      "1.800 m dan 450 m.",
-      "2.880 m dan 196 m.",
-      "4.034 m dan 1.350 m."
+      "Jarak jalan dihitung dengan satuan yang berbeda.",
+      "Keraton berpindah ketika titik awal berubah.",
+      "Kendaraan mengikuti ruas jalan yang berbelok.",
+      "Jarak lurus dihitung dalam menit."
     ],
     "answer": 2,
-    "reason": "Kurangkan jarak lurus dari jarak jalan pada rute yang sama: 4.680 − 1.800 = 2.880 m dan 646 − 450 = 196 m."
+    "reason": "Jarak jalan mengikuti ruas yang bisa dilalui. Jarak lurus mengukur hubungan langsung antara dua titik."
   },
   {
-    "prompt": "Seorang pemandu ingin memperkirakan waktu berjalan dari Borobudur ke Pawon. Informasi apa yang paling tepat ditambahkan pada peta Gambar 1.3?",
+    "prompt": "Peta menunjukkan letak Borobudur dan Pawon. Apa yang perlu dicek sebelum menyarankan perjalanan dengan berjalan kaki?",
     "choices": [
-      "Luas masing-masing kawasan candi yang tercatat oleh UNESCO.",
-      "Jarak lurus dari titik tengah kompleks candi ke kompleks berikutnya.",
-      "Perkiraan waktu berkendara dari kota terdekat menuju kedua candi.",
-      "Pintu akses yang bisa dipakai, jalur pejalan kaki, dan kondisi penyeberangan."
+      "Tahun penulisan judul peta.",
+      "Nama pembuat peta.",
+      "Luas seluruh Pulau Jawa.",
+      "Jalur pejalan kaki dan penyeberangan."
     ],
     "answer": 3,
-    "reason": "Peta menunjukkan posisi kompleks candi, bukan lintasan yang dapat dilalui pejalan kaki. Perkiraan waktu perlu mengikuti rute dari pintu ke pintu dan mempertimbangkan hambatan di jalur."
+    "reason": "Peta lokasi menunjukkan letak candi, tetapi belum memastikan jalur yang bisa dilalui pejalan kaki."
   },
   {
-    "prompt": "Di sekitar Stasiun Tawang, pengelola menduga rombongan wisata yang berhenti menutup jalur penumpang. Pengamatan mana yang paling tepat untuk menguji dugaan itu?",
+    "prompt": "Rombongan berhenti dekat Stasiun Tawang. Apa yang perlu dicatat untuk menilai gangguan bagi orang yang lewat?",
     "choices": [
-      "Membandingkan jumlah wisatawan pada hari kerja dan akhir pekan.",
-      "Mencatat lama jalur terhalang saat rombongan berhenti dan membandingkannya dengan ruas lain pada waktu yang sama.",
-      "Mencatat jumlah penumpang kereta sepanjang hari tanpa membedakan lokasi.",
-      "Membandingkan luas tempat berkumpul di Tawang dengan luasnya di stasiun lain."
+      "Jumlah foto yang diambil.",
+      "Lama jalur terhalang.",
+      "Jumlah anggota rombongan yang memakai topi.",
+      "Jumlah bangku di sekitar stasiun."
     ],
     "answer": 1,
-    "reason": "Yang perlu diukur ialah durasi gangguan di lokasi yang diduga terdampak. Ruas pembanding pada waktu yang sama membantu membedakan gangguan setempat dari kepadatan umum."
+    "reason": "Lama jalur terhalang menunjukkan berapa lama orang yang lewat tidak bisa menggunakan jalur itu."
   }
 ];
   const letters = 'ABCD';
